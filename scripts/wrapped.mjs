@@ -28,7 +28,7 @@ const log = (...a) => process.stderr.write(a.join(' ') + '\n');
 // ---------- find transcripts ----------
 const projectsDir = path.join(CLAUDE_DIR, 'projects');
 if (!fs.existsSync(projectsDir) && !CHAT) {
-  log(`No Claude Code history found at ${projectsDir}. Run some Claude Code sessions first, or pass --chat <your claude.ai export zip>.`);
+  log(`Nenhum histórico do Claude Code em ${projectsDir}. Use o Claude Code primeiro, ou passe --chat <zip exportado do claude.ai>.`);
   process.exit(2);
 }
 function walk(dir, out) {
@@ -50,9 +50,9 @@ for (const d of (fs.existsSync(projectsDir) ? fs.readdirSync(projectsDir, { with
 }
 const totalFiles = groups.reduce((a, g) => a + g.files.length, 0);
 const totalBytes = groups.reduce((a, g) => a + g.size, 0);
-if (totalFiles) log(`Claude Wrapped ${YEAR}: reading ${totalFiles} session files (${(totalBytes / 1e9).toFixed(2)} GB) from ${projectsDir}`);
+if (totalFiles) log(`Claude Wrapped ${YEAR}: lendo ${totalFiles} arquivos de sessão (${(totalBytes / 1e9).toFixed(2)} GB) em ${projectsDir}`);
 const noHistory = () => {
-  log(`\nNo Claude Code sessions from ${YEAR} were found on this computer, so there's nothing to wrap yet.`);
+  log(`\nNenhuma sessão do Claude Code de ${YEAR} neste computador, então ainda não há o que embrulhar.`);
   log(`Use Claude Code for a few days and run this again. Older years: add --year ${YEAR - 1}. Claude app user? Export your data from claude.ai (Settings > Privacy > Export data) and add --chat <the zip>.`);
   process.exit(2);
 };
@@ -78,7 +78,7 @@ const parts = await Promise.all(buckets.filter(b => b.files.length).map(b => new
   });
   w.on('error', reject);
 })));
-if (totalFiles) log(`  scanned in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+if (totalFiles) log(`  lido em ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 
 // ---------- merge ----------
 function mergeAgg(acc, p) {
@@ -272,52 +272,52 @@ const traits = {
   speed: clamp(sessionsN / activeDaysN / 8),
 };
 const ARCHETYPES = [
-  { key: 'architect', name: 'The Architect', score: traits.build * 0.6 + traits.marathon * 0.4, colors: ['#FF6B35', '#FFD23F'],
-    tagline: 'You came to build, and you built a lot.', desc: 'Most of your Claude time went into making things: new files, big edits, whole systems. You think in blueprints and let Claude lay the bricks.' },
-  { key: 'owl', name: 'The Night Owl', score: traits.night * 1.6, colors: ['#5B2EFF', '#00E5FF'],
-    tagline: 'Your best ideas show up after dark.', desc: 'A big share of your prompts landed after 9 PM. While everyone else slept, you and Claude were shipping.' },
-  { key: 'lark', name: 'The Early Bird', score: traits.early * 1.4, colors: ['#FFB703', '#FF5D8F'],
-    tagline: 'Coffee, then Claude.', desc: 'You get your best work done before most people open their laptops. Your mornings are where the magic happens.' },
-  { key: 'delegator', name: 'The Delegator', score: traits.delegate * 1.1, colors: ['#00C2A8', '#B4FF39'],
-    tagline: 'Why do it alone when you can run a team?', desc: 'You spun up subagents like a manager with an unlimited hiring budget. You run Claude like a team, not a chat.' },
-  { key: 'shipper', name: 'The Shipper', score: traits.shipper, colors: ['#FF3D71', '#FFC93C'],
-    tagline: 'If it is not committed, it did not happen.', desc: 'Your sessions end in commits. You treat Claude as a teammate who has to get things out the door.' },
-  { key: 'toolsmith', name: 'The Toolsmith', score: traits.toolsmith * 0.9, colors: ['#7B2FF7', '#F72585'],
-    tagline: 'You built the tools that build the things.', desc: 'Skills, slash commands, and connectors run your workflow. You have turned Claude into your own custom machine.' },
-  { key: 'marathoner', name: 'The Marathoner', score: traits.marathon * 0.85, colors: ['#0EAD69', '#3BCEAC'],
-    tagline: 'You do not start a session. You move in.', desc: 'Your sessions run long and deep. Once you pick up a problem, you stay with it until it is done.' },
-  { key: 'speedrunner', name: 'The Speedrunner', score: (1 - traits.marathon) * 0.45 + traits.speed * 0.45, colors: ['#FF006E', '#3A86FF'],
-    tagline: 'In, done, next.', desc: 'Lots of short, sharp sessions. You know exactly what you want, you ask for it, and you move on.' },
-  { key: 'wordsmith', name: 'The Wordsmith', score: caseShare('Writing & content') * 1.8, colors: ['#E63946', '#F1FAEE'],
-    tagline: 'Your keyboard has a voice.', desc: 'Scripts, posts, emails, and outlines. Claude was your writing partner more than your coding partner.' },
-  { key: 'detective', name: 'The Detective', score: caseShare('Fixing bugs') * 1.8 + traits.research * 0.15, colors: ['#2EC4B6', '#CBF3F0'],
-    tagline: 'No bug survives you.', desc: 'You spent the year hunting down what was broken and why. Error messages do not scare you. They tell you where to look.' },
-  { key: 'explorer', name: 'The Explorer', score: traits.variety * 0.6 + traits.research * 0.3, colors: ['#FB8500', '#8ECAE6'],
-    tagline: 'A new project every time you blink.', desc: 'You bounced across more projects than most people touch in a career. Curiosity is your operating system.' },
-  { key: 'diplomat', name: 'The Diplomat', score: traits.polite * 0.8, colors: ['#FF8FAB', '#FFE5EC'],
-    tagline: 'Manners, even with machines.', desc: 'You said please and thank you more than almost anyone. When the AI takes over, you are on the safe list.' },
+  { key: 'architect', name: 'O Arquiteto', score: traits.build * 0.6 + traits.marathon * 0.4, colors: ['#FF6B35', '#FFD23F'],
+    tagline: 'Você veio pra construir, e construiu muito.', desc: 'A maior parte do seu tempo com o Claude foi pra fazer coisas: arquivos novos, edições grandes, sistemas inteiros. Você pensa em planta baixa e deixa o Claude assentar os tijolos.' },
+  { key: 'owl', name: 'A Coruja', score: traits.night * 1.6, colors: ['#5B2EFF', '#00E5FF'],
+    tagline: 'Suas melhores ideias aparecem depois que escurece.', desc: 'Boa parte dos seus prompts chegou depois das 21h. Enquanto todo mundo dormia, você e o Claude estavam entregando.' },
+  { key: 'lark', name: 'O Madrugador', score: traits.early * 1.4, colors: ['#FFB703', '#FF5D8F'],
+    tagline: 'Primeiro o café, depois o Claude.', desc: 'Você faz o seu melhor trabalho antes de a maioria abrir o notebook. É de manhã que a mágica acontece.' },
+  { key: 'delegator', name: 'O Delegador', score: traits.delegate * 1.1, colors: ['#00C2A8', '#B4FF39'],
+    tagline: 'Por que fazer sozinho se dá pra comandar um time?', desc: 'Você abriu subagentes como um gestor com verba ilimitada pra contratar. Você usa o Claude como um time, não como um chat.' },
+  { key: 'shipper', name: 'O Entregador', score: traits.shipper, colors: ['#FF3D71', '#FFC93C'],
+    tagline: 'Se não foi pro commit, não aconteceu.', desc: 'Suas sessões terminam em commit. Você trata o Claude como um colega de equipe que tem que colocar as coisas no ar.' },
+  { key: 'toolsmith', name: 'O Ferramenteiro', score: traits.toolsmith * 0.9, colors: ['#7B2FF7', '#F72585'],
+    tagline: 'Você construiu as ferramentas que constroem as coisas.', desc: 'Skills, comandos e conectores tocam o seu fluxo de trabalho. Você transformou o Claude numa máquina feita sob medida.' },
+  { key: 'marathoner', name: 'O Maratonista', score: traits.marathon * 0.85, colors: ['#0EAD69', '#3BCEAC'],
+    tagline: 'Você não abre uma sessão. Você se muda pra ela.', desc: 'Suas sessões são longas e profundas. Quando você pega um problema, fica nele até resolver.' },
+  { key: 'speedrunner', name: 'O Velocista', score: (1 - traits.marathon) * 0.45 + traits.speed * 0.45, colors: ['#FF006E', '#3A86FF'],
+    tagline: 'Entra, resolve, próximo.', desc: 'Muitas sessões curtas e certeiras. Você sabe exatamente o que quer, pede e segue em frente.' },
+  { key: 'wordsmith', name: 'O Escritor', score: caseShare('Escrita e conteúdo') * 1.8, colors: ['#E63946', '#F1FAEE'],
+    tagline: 'Seu teclado tem voz.', desc: 'Roteiros, posts, e-mails e esboços. O Claude foi mais seu parceiro de escrita do que de código.' },
+  { key: 'detective', name: 'O Detetive', score: caseShare('Caça a bugs') * 1.8 + traits.research * 0.15, colors: ['#2EC4B6', '#CBF3F0'],
+    tagline: 'Nenhum bug sobrevive a você.', desc: 'Você passou o ano caçando o que estava quebrado e por quê. Mensagem de erro não te assusta: ela mostra onde procurar.' },
+  { key: 'explorer', name: 'O Explorador', score: traits.variety * 0.6 + traits.research * 0.3, colors: ['#FB8500', '#8ECAE6'],
+    tagline: 'Um projeto novo a cada piscada.', desc: 'Você passou por mais projetos do que muita gente toca numa carreira inteira. A curiosidade é o seu sistema operacional.' },
+  { key: 'diplomat', name: 'O Diplomata', score: traits.polite * 0.8, colors: ['#FF8FAB', '#FFE5EC'],
+    tagline: 'Educado até com máquina.', desc: 'Você disse por favor e obrigado mais do que quase todo mundo. Quando as IAs dominarem, você está na lista dos poupados.' },
 ];
 const persona = ARCHETYPES.reduce((b, a) => (a.score > b.score ? a : b));
 const runnerUp = ARCHETYPES.filter(a => a !== persona).reduce((b, a) => (a.score > b.score ? a : b));
 const meanHour = A.hours.reduce((a, n, h) => a + n * h, 0) / hoursTotal;
 const code = [
-  traits.build >= 0.3 ? 'B' : 'R',
+  traits.build >= 0.3 ? 'C' : 'L',
   (A.subagentsSpawned || 0) / sessionsN >= 0.5 ? 'D' : 'S',
-  traits.night > traits.early || meanHour >= 15 ? 'O' : 'L',
-  medianSession >= 20 ? 'M' : 'Q',
+  traits.night > traits.early || meanHour >= 15 ? 'N' : 'M',
+  medianSession >= 20 ? 'F' : 'R',
 ].join('');
 const codeLegend = {
-  B: ['Builder', 'You write more than you read.'], R: ['Reader', 'You explore before you touch anything.'],
-  D: ['Delegator', 'You hand work to subagents.'], S: ['Solo', 'You and Claude, one on one.'],
-  O: ['Owl', 'You peak late.'], L: ['Lark', 'You peak early.'],
-  M: ['Marathon', 'Long, deep sessions.'], Q: ['Quick', 'Short, sharp sessions.'],
+  C: ['Construtor', 'Você escreve mais do que lê.'], L: ['Leitor', 'Você explora antes de mexer.'],
+  D: ['Delegador', 'Você passa trabalho pra subagentes.'], S: ['Solo', 'Você e o Claude, um a um.'],
+  N: ['Noturno', 'Você rende mais tarde.'], M: ['Matinal', 'Você rende mais cedo.'],
+  F: ['Fundo', 'Sessões longas e profundas.'], R: ['Rápido', 'Sessões curtas e certeiras.'],
 };
 
 // ---------- name ----------
 let name = arg('name', null);
 if (!name || name === true) {
   try { name = execSync('git config --global user.name', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split(/\s+/)[0]; } catch {}
-  if (!name) { try { name = os.userInfo().username; } catch { name = 'You'; } }
+  if (!name) { try { name = os.userInfo().username; } catch { name = 'Você'; } }
   name = cap(String(name));
 }
 
@@ -325,8 +325,8 @@ if (!name || name === true) {
 const heat = {};
 for (const k of activeDayKeys) heat[k] = A.days[k].prompts || Math.max(1, Math.round((A.days[k].msgs || 0) / 4));
 const peakHour = A.hours.indexOf(Math.max(...A.hours));
-const fmtHour = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
-const clockLabel = peakHour >= 21 || peakHour < 4 ? 'Night Owl' : peakHour < 10 ? 'Early Bird' : peakHour < 13 ? 'Morning Builder' : peakHour < 18 ? 'Afternoon Grinder' : 'Evening Shipper';
+const fmtHour = h => `${h}h`;
+const clockLabel = peakHour >= 21 || peakHour < 4 ? 'Coruja da madrugada' : peakHour < 10 ? 'Madrugador' : peakHour < 13 ? 'Construtor da manhã' : peakHour < 18 ? 'Operário da tarde' : 'Entregador da noite';
 const firstDay = activeDayKeys[0] || null;
 const yearStart = `${YEAR}-01-01`;
 const codeFirstDay = codeDayKeys[0] || null;
@@ -346,7 +346,7 @@ const data = {
     chats: chat?.conversations || 0, codeSessions: sessionsMain.filter(s => s.entry !== 'claude.ai').length,
   },
   chat,
-  value: { usd: Math.round(usd), perActiveDay: Math.round(perDay * 100) / 100, topPct, benchmark: 'Anthropic: about $13 per developer per active day, under $30 for 90% of users' },
+  value: { usd: Math.round(usd), perActiveDay: Math.round(perDay * 100) / 100, topPct, benchmark: 'Anthropic: cerca de US$ 13 por desenvolvedor por dia ativo, abaixo de US$ 30 para 90% dos usuários' },
   models: models.slice(0, 6),
   projects: projects.slice(0, 5).map(p => ({ name: p.name, hours: Math.round(p.minutes / 6) / 10, sessions: p.sessions, prompts: p.prompts })),
   skills: top(A.skills, 5), slash: top(A.slash, 5), tools: top(A.tools, 8),
@@ -366,8 +366,8 @@ const data = {
   personality: { key: persona.key, name: persona.name, tagline: persona.tagline, desc: persona.desc, colors: persona.colors, runnerUp: runnerUp.name,
     code, legend: code.split('').map(c => ({ letter: c, word: codeLegend[c][0], line: codeLegend[c][1] })),
     traits: [
-      { label: 'Builder', value: traits.build }, { label: 'Night owl', value: traits.night },
-      { label: 'Delegator', value: traits.delegate }, { label: 'Marathoner', value: traits.marathon },
+      { label: 'Construtor', value: traits.build }, { label: 'Noturno', value: traits.night },
+      { label: 'Delegador', value: traits.delegate }, { label: 'Maratonista', value: traits.marathon },
     ] },
 };
 
@@ -386,9 +386,9 @@ fs.writeFileSync(htmlPath, html);
 
 const t = data.totals;
 log('');
-log(`Done. ${t.prompts.toLocaleString()} prompts, ${t.activeHours.toLocaleString()} hours, ${t.activeDays} active days, top model ${models[0]?.name || 'n/a'}, personality ${persona.name}.`);
+log(`Pronto. ${t.prompts.toLocaleString('pt-BR')} prompts, ${t.activeHours.toLocaleString('pt-BR')} horas, ${t.activeDays} dias ativos, modelo nº 1 ${models[0]?.name || 'n/d'}, personalidade ${persona.name}.`);
 if (chat) log(`Claude app: ${chat.conversations.toLocaleString()} chats, ${chat.messages.toLocaleString()} messages, ${chat.artifacts} artifacts.`);
-if (data.coverage.partial) log(`Note: your Claude Code history starts ${codeFirstDay}. Claude Code deletes transcripts after 30 days unless cleanupPeriodDays is raised.`);
+if (data.coverage.partial) log(`Aviso: seu histórico do Claude Code começa em ${codeFirstDay}. O Claude Code apaga transcripts com mais de 30 dias, a menos que cleanupPeriodDays seja aumentado.`);
 console.log(htmlPath);
 
 if (OPEN) {
